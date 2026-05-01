@@ -1,0 +1,3 @@
+DELETE FROM hotel_amenities;
+DELETE FROM hotel;
+ALTER TABLE hotel ALTER COLUMN id RESTART WITH 1;

@@ -1,26 +1,28 @@
 # RESTfulHotelApi
 
+**English** | [Русский](README.ru.md)
+
 ![Java](https://img.shields.io/badge/Java-21-orange?style=flat-square)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.6-green?style=flat-square)
 ![Swagger](https://img.shields.io/badge/OpenAPI-springdoc-blue?style=flat-square)
 
-REST API для учёта отелей на Spring Boot 4: список отелей, карточка по ID, поиск по параметрам, создание отеля и добавление удобств. Техническое задание, поэтому хранилище — in-memory H2, а схема базы поднимается Liquibase'ом при старте.
+A REST API for hotel records on Spring Boot 4: list of hotels, a hotel by ID, search by parameters, creating a hotel and adding amenities. This is a technical task, so storage is an in-memory H2 and the database schema is applied by Liquibase on startup.
 
-## Эндпоинты
+## Endpoints
 
-Базовый путь — `/property-view`, порт — `8092` (см. `application.properties`).
+Base path is `/property-view`, port is `8092` (see `application.properties`).
 
-| Метод | Путь | Что делает |
+| Method | Path | Description |
 | :--- | :--- | :--- |
-| GET | `/hotels` | Список всех отелей (краткие данные) |
-| GET | `/hotels/{id}` | Отель по ID (полные данные), 404 если нет такого |
-| GET | `/hotels/search` | Поиск по `name`, `brand`, `city`, `country`, `amenities` |
-| POST | `/hotels` | Создать отель (`HotelCreateDto`) |
-| POST | `/hotels/{id}/amenities` | Добавить список удобств существующему отелю |
+| GET | `/hotels` | List all hotels (short data) |
+| GET | `/hotels/{id}` | Hotel by ID (full data), 404 if there is no such hotel |
+| GET | `/hotels/search` | Search by `name`, `brand`, `city`, `country`, `amenities` |
+| POST | `/hotels` | Create a hotel (`HotelCreateDto`) |
+| POST | `/hotels/{id}/amenities` | Add a list of amenities to an existing hotel |
 
-Документацию OpenAPI отдаёт springdoc (Swagger UI) — адрес подскажет лог при старте.
+The OpenAPI docs are served by springdoc (Swagger UI) — the startup log prints the address.
 
-## Запуск
+## Running
 
 ```bash
 git clone https://github.com/Zvezdo444et/RESTfulHotelApi.git
@@ -28,28 +30,28 @@ cd RESTfulHotelApi
 mvn spring-boot:run
 ```
 
-Тесты:
+Tests:
 
 ```bash
 mvn test
 ```
 
-## Стек
+## Stack
 
 - Java 21 · Spring Boot 4.0.6 (webmvc, data-jpa)
-- H2 (бд в памяти) + Liquibase (`db/changelog/db.changelog-master.xml`)
+- H2 (in-memory database) + Liquibase (`db/changelog/db.changelog-master.xml`)
 - springdoc-openapi 3.0.2 (Swagger UI)
 - Lombok
 
-## Структура
+## Structure
 
 ```text
 src/main/java/zvezdo4et/restfulapp/
 ├── controller/     # HotelController
-├── service/        # HotelService + интерфейс IHotelService
+├── service/        # HotelService + IHotelService interface
 ├── repository/     # HotelRepository (Spring Data JPA)
-├── specification/  # HotelSpecifications — поиск по параметрам
-├── entity/         # Hotel, Address (вложенный), удобства — ElementCollection
+├── specification/  # HotelSpecifications — search by parameters
+├── entity/         # Hotel, Address (embedded), amenities as ElementCollection
 ├── dto/            # HotelCreateDto, HotelShortDto, HotelFullDto
 ├── mapper/         # HotelMapper
 └── config/         # OpenAPI config
